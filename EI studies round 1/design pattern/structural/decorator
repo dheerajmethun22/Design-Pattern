@@ -1,0 +1,68 @@
+# Decorator Pattern: Coffee Shop Example
+
+from abc import ABC, abstractmethod
+
+# Component Interface
+class Coffee(ABC):
+    @abstractmethod
+    def cost(self):
+        pass
+
+    @abstractmethod
+    def description(self):
+        pass
+
+# Concrete Component
+class SimpleCoffee(Coffee):
+    def cost(self):
+        return 50
+
+    def description(self):
+        return "Simple Coffee"
+
+# Decorator Base
+class CoffeeDecorator(Coffee):
+    def __init__(self, coffee):
+        self.coffee = coffee
+
+    def cost(self):
+        return self.coffee.cost()
+
+    def description(self):
+        return self.coffee.description()
+
+# Concrete Decorators
+class MilkDecorator(CoffeeDecorator):
+    def cost(self):
+        return self.coffee.cost() + 20
+
+    def description(self):
+        return self.coffee.description() + ", Milk"
+
+class SugarDecorator(CoffeeDecorator):
+    def cost(self):
+        return self.coffee.cost() + 10
+
+    def description(self):
+        return self.coffee.description() + ", Sugar"
+
+class WhipCreamDecorator(CoffeeDecorator):
+    def cost(self):
+        return self.coffee.cost() + 30
+
+    def description(self):
+        return self.coffee.description() + ", Whip Cream"
+
+# Client Code
+if __name__ == "__main__":
+    coffee = SimpleCoffee()
+    print(f"{coffee.description()} → ₹{coffee.cost()}")
+
+    coffee = MilkDecorator(coffee)
+    print(f"{coffee.description()} → ₹{coffee.cost()}")
+
+    coffee = SugarDecorator(coffee)
+    print(f"{coffee.description()} → ₹{coffee.cost()}")
+
+    coffee = WhipCreamDecorator(coffee)
+    print(f"{coffee.description()} → ₹{coffee.cost()}")

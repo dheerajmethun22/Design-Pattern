@@ -1,0 +1,59 @@
+# Strategy Pattern: Payment System
+
+from abc import ABC, abstractmethod
+
+# Strategy Interface
+class PaymentStrategy(ABC):
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+# Concrete Strategies
+class CreditCardPayment(PaymentStrategy):
+    def __init__(self, card_number):
+        self.card_number = card_number
+
+    def pay(self, amount):
+        print(f"[CreditCard] Paid ₹{amount} using Credit Card ending with {self.card_number[-4:]}")
+
+class PayPalPayment(PaymentStrategy):
+    def __init__(self, email):
+        self.email = email
+
+    def pay(self, amount):
+        print(f"[PayPal] Paid ₹{amount} using PayPal account: {self.email}")
+
+class UPIPayment(PaymentStrategy):
+    def __init__(self, upi_id):
+        self.upi_id = upi_id
+
+    def pay(self, amount):
+        print(f"[UPI] Paid ₹{amount} using UPI ID: {self.upi_id}")
+
+# Context
+class ShoppingCart:
+    def __init__(self, amount):
+        self.amount = amount
+        self.payment_strategy = None
+
+    def set_payment_strategy(self, strategy):
+        self.payment_strategy = strategy
+
+    def checkout(self):
+        if self.payment_strategy:
+            self.payment_strategy.pay(self.amount)
+        else:
+            print("No payment method selected!")
+
+# Client Code
+if __name__ == "__main__":
+    cart = ShoppingCart(1500)
+
+    cart.set_payment_strategy(CreditCardPayment("1234-5678-9876-5432"))
+    cart.checkout()
+
+    cart.set_payment_strategy(PayPalPayment("user@example.com"))
+    cart.checkout()
+
+    cart.set_payment_strategy(UPIPayment("username@upi"))
+    cart.checkout()

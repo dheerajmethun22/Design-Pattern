@@ -1,0 +1,67 @@
+# Adapter Pattern: Media Player Example
+
+from abc import ABC, abstractmethod
+
+# Target interface
+class MediaPlayer(ABC):
+    @abstractmethod
+    def play(self, audio_type, file_name):
+        pass
+
+# Adaptee interfaces
+class AdvancedMediaPlayer(ABC):
+    @abstractmethod
+    def play_vlc(self, file_name):
+        pass
+
+    @abstractmethod
+    def play_mp4(self, file_name):
+        pass
+
+# Concrete Adaptees
+class VlcPlayer(AdvancedMediaPlayer):
+    def play_vlc(self, file_name):
+        print(f"Playing VLC file: {file_name}")
+
+    def play_mp4(self, file_name):
+        pass  # Not supported
+
+class Mp4Player(AdvancedMediaPlayer):
+    def play_vlc(self, file_name):
+        pass  # Not supported
+
+    def play_mp4(self, file_name):
+        print(f"Playing MP4 file: {file_name}")
+
+# Adapter
+class MediaAdapter(MediaPlayer):
+    def __init__(self, audio_type):
+        if audio_type.lower() == "vlc":
+            self.advanced_player = VlcPlayer()
+        elif audio_type.lower() == "mp4":
+            self.advanced_player = Mp4Player()
+
+    def play(self, audio_type, file_name):
+        if audio_type.lower() == "vlc":
+            self.advanced_player.play_vlc(file_name)
+        elif audio_type.lower() == "mp4":
+            self.advanced_player.play_mp4(file_name)
+
+# Concrete MediaPlayer
+class AudioPlayer(MediaPlayer):
+    def play(self, audio_type, file_name):
+        if audio_type.lower() == "mp3":
+            print(f"Playing MP3 file: {file_name}")
+        elif audio_type.lower() in ["vlc", "mp4"]:
+            adapter = MediaAdapter(audio_type)
+            adapter.play(audio_type, file_name)
+        else:
+            print(f"Invalid media type: {audio_type} is not supported")
+
+# Client Code
+if __name__ == "__main__":
+    player = AudioPlayer()
+    player.play("mp3", "song1.mp3")
+    player.play("mp4", "movie.mp4")
+    player.play("vlc", "video.vlc")
+    player.play("avi", "oldmovie.avi")

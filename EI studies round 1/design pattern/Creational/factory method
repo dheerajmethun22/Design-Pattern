@@ -1,0 +1,48 @@
+# Factory Method Pattern: Shape Creator
+
+from abc import ABC, abstractmethod
+
+# Product Interface
+class Shape(ABC):
+    @abstractmethod
+    def draw(self):
+        pass
+
+# Concrete Products
+class Circle(Shape):
+    def draw(self):
+        print("Drawing a Circle.")
+
+class Rectangle(Shape):
+    def draw(self):
+        print("Drawing a Rectangle.")
+
+class Square(Shape):
+    def draw(self):
+        print("Drawing a Square.")
+
+# Factory
+class ShapeFactory:
+    @staticmethod
+    def get_shape(shape_type):
+        if shape_type.lower() == "circle":
+            return Circle()
+        elif shape_type.lower() == "rectangle":
+            return Rectangle()
+        elif shape_type.lower() == "square":
+            return Square()
+        else:
+            return None
+
+# Client Code
+if __name__ == "__main__":
+    factory = ShapeFactory()
+
+    shape1 = factory.get_shape("circle")
+    shape1.draw()
+
+    shape2 = factory.get_shape("rectangle")
+    shape2.draw()
+
+    shape3 = factory.get_shape("square")
+    shape3.draw()

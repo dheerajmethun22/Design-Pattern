@@ -1,0 +1,56 @@
+# Observer Pattern: Weather Monitoring System
+
+from abc import ABC, abstractmethod
+
+# Observer Interface
+class Observer(ABC):
+    @abstractmethod
+    def update(self, temperature, humidity, pressure):
+        pass
+
+# Subject (Publisher)
+class WeatherStation:
+    def __init__(self):
+        self.observers = []
+        self.temperature = 0
+        self.humidity = 0
+        self.pressure = 0
+
+    def add_observer(self, observer):
+        self.observers.append(observer)
+
+    def remove_observer(self, observer):
+        self.observers.remove(observer)
+
+    def notify_observers(self):
+        for observer in self.observers:
+            observer.update(self.temperature, self.humidity, self.pressure)
+
+    def set_measurements(self, temperature, humidity, pressure):
+        print(f"\n[WeatherStation] New Weather Data: Temp={temperature}°C, Humidity={humidity}%, Pressure={pressure}hPa")
+        self.temperature = temperature
+        self.humidity = humidity
+        self.pressure = pressure
+        self.notify_observers()
+
+# Concrete Observers
+class MobileApp(Observer):
+    def update(self, temperature, humidity, pressure):
+        print(f"[MobileApp] Updated Weather → Temp: {temperature}°C, Humidity: {humidity}%")
+
+class WebsiteDashboard(Observer):
+    def update(self, temperature, humidity, pressure):
+        print(f"[WebsiteDashboard] Weather → Temp: {temperature}°C, Pressure: {pressure}hPa")
+
+# Client Code
+if __name__ == "__main__":
+    station = WeatherStation()
+
+    app = MobileApp()
+    dashboard = WebsiteDashboard()
+
+    station.add_observer(app)
+    station.add_observer(dashboard)
+
+    station.set_measurements(30, 65, 1013)
+    station.set_measurements(25, 70, 1008)
